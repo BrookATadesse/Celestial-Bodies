@@ -3,85 +3,73 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gravity Well — Black Holes, Quasars &amp; Dead Stars in 3D</title>
-  <meta name="description" content="An interactive, real-time 3D simulation that teaches the anatomy of black holes, quasars, neutron stars, pulsars and white dwarfs.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <title>Gravity Well — Black Holes, Quasars, Pulsars &amp; Dead Stars in 3D</title>
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- Tells the browser where to download Three.js (the 3D library) from -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
-  <canvas id="sim" aria-label="3D simulation of the selected object"></canvas>
-  <div id="labels"></div>
-  <div id="fade"></div>
-
-  <header class="brand">
-    <div class="logo"><span class="ring"></span></div>
-    <div>
-      <h1>Gravity Well</h1>
-      <p>A field guide to the universe's most extreme objects</p>
+  <!-- One big window, styled like an early Windows program -->
+  <div class="window">
+    <div class="title-bar">
+      <span id="title">Gravity Well</span>
+      <span class="title-buttons"><button>_</button><button>□</button><button>×</button></span>
     </div>
-  </header>
 
-  <nav id="tabs" aria-label="Choose an object"></nav>
+    <!-- Tabs to switch objects (filled in by script.js) -->
+    <nav id="tabs"></nav>
 
-  <aside id="panel">
-    <button id="btn-panel" class="panel-toggle" aria-label="Toggle info panel">⟩</button>
-    <div class="panel-inner">
-      <p class="eyebrow">Now observing</p>
-      <div class="title-row"><h2 id="obj-name"></h2><span id="obj-wiki"></span></div>
-      <p id="obj-tagline" class="tagline"></p>
-      <p id="obj-intro" class="intro"></p>
-      <div id="obj-stats" class="stats"></div>
+    <div class="tab-page">
+      <!-- The 3D view, in a sunken frame -->
+      <section id="viewer" class="sunken">
+        <div id="labels"></div>
+      </section>
 
-      <p class="eyebrow">Anatomy — tap a part to highlight it</p>
-      <div id="parts" class="parts"></div>
+      <!-- The info panel -->
+      <aside id="panel">
+        <fieldset>
+          <legend>Object</legend>
+          <h2 id="name"></h2>
+          <p id="tagline"></p>
+          <p id="intro"></p>
+          <p id="object-link"></p>
+        </fieldset>
 
-      <div id="part-detail" class="detail" hidden>
-        <h3 id="part-name"></h3>
-        <p id="part-text"></p>
-        <p class="links-head">Learn more</p>
-        <div id="part-links" class="links"></div>
-      </div>
+        <fieldset>
+          <legend>Statistics</legend>
+          <table id="stats"></table>
+        </fieldset>
+
+        <fieldset>
+          <legend>Parts</legend>
+          <div id="parts" class="sunken"></div>
+          <div id="detail"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>View</legend>
+          <label><input type="checkbox" id="rotate" checked> Auto-rotate</label>
+          <label><input type="checkbox" id="toggle-labels" checked> Show labels</label>
+        </fieldset>
+      </aside>
     </div>
-  </aside>
 
-  <section id="pulse" class="pulse" hidden aria-live="polite">
-    <div class="pulse-head">
-      <span class="eyebrow-sm">Radio signal at your viewpoint</span>
-      <button id="btn-sound" class="mini">Sound off</button>
+    <!-- Status bar along the bottom -->
+    <div class="status-bar">
+      <span id="status">Ready</span>
+      <span>Drag to orbit</span>
+      <span>Scroll to zoom</span>
     </div>
-    <canvas id="pulse-graph" width="460" height="96"></canvas>
-    <p id="pulse-status">Waiting for a pulse…</p>
-  </section>
-
-  <footer class="controls">
-    <button id="btn-orbit" class="chip on" title="Slowly orbit the camera">Auto-orbit</button>
-    <button id="btn-labels" class="chip on" title="Show 3D labels">Labels</button>
-    <button id="btn-doppler" class="chip on" title="Relativistic Doppler effects">Doppler</button>
-    <label class="slider">Time
-      <input id="speed" type="range" min="0" max="4" step="0.1" value="1">
-      <span id="speed-val">1.0×</span>
-    </label>
-    <label class="select">Quality
-      <select id="quality">
-        <option value="auto" selected>Auto</option>
-        <option value="low">Low</option>
-        <option value="medium">Medium</option>
-        <option value="high">High</option>
-      </select>
-    </label>
-    <button id="btn-reset" class="chip" title="Reset camera">Reset view</button>
-    <span class="hint">Drag to orbit · Scroll to zoom · Keys 1–5 switch</span>
-  </footer>
-
-  <div id="fallback" class="fallback" hidden>
-    <h2>WebGL 2 isn't available</h2>
-    <p>This simulation runs on your graphics card. Try a recent version of Chrome, Edge, Firefox or Safari.</p>
   </div>
 
-  <script src="js/shader.js"></script>
-  <script src="js/objects.js"></script>
-  <script src="js/main.js"></script>
+  <script type="module" src="js/script.js"></script>
 </body>
 </html>
