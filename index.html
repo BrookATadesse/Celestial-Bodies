@@ -3,73 +3,145 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gravity Well — Black Holes, Quasars, Pulsars &amp; Dead Stars in 3D</title>
-  <link rel="stylesheet" href="css/style.css">
-
-  <!-- Tells the browser where to download Three.js (the 3D library) from -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-      }
+  <title>Gravity Well — Project Documentation</title>
+  <style>
+    :root { --nasa-blue: #0b3d91; --nasa-red: #fc3d21; --gray: #c0c0c0; --dark-gray: #808080; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 12px;
+      background: #062a66;
+      font-family: Tahoma, Verdana, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #000;
     }
-  </script>
+    .window {
+      max-width: 940px;
+      margin: 0 auto;
+      background: var(--gray);
+      border: 2px solid;
+      border-color: #fff #000 #000 #fff;
+      box-shadow: inset -1px -1px var(--dark-gray), inset 1px 1px #dfdfdf;
+      padding: 3px;
+    }
+    .title-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 6px;
+      background: linear-gradient(90deg, var(--nasa-blue), #1f6fd6);
+      color: #fff;
+      font-weight: bold;
+      position: sticky;
+      top: 0;
+    }
+    .title-bar::before { content: ""; width: 14px; height: 14px; background: var(--nasa-red); border: 1px solid #fff; }
+    .page { background: #fff; margin: 6px; padding: 28px 36px; border: 2px solid; border-color: var(--dark-gray) #fff #fff var(--dark-gray); }
+    h1 { margin: 0; font-size: 32px; color: var(--nasa-blue); }
+    .subtitle { margin: 4px 0 18px; color: var(--nasa-red); font-weight: bold; }
+    h2 {
+      margin: 40px 0 10px;
+      padding: 4px 10px;
+      font-size: 18px;
+      color: #fff;
+      background: var(--nasa-blue);
+      border-left: 8px solid var(--nasa-red);
+    }
+    figure { margin: 16px 0; }
+    figure img { width: 100%; display: block; border: 2px solid; border-color: var(--dark-gray) #fff #fff var(--dark-gray); box-shadow: inset 1px 1px #000; }
+    figcaption { font-size: 13px; color: #444; margin-top: 4px; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .phone { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: center; }
+    .buttons { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+    .buttons a {
+      background: var(--gray);
+      color: #000;
+      text-decoration: none;
+      padding: 6px 16px;
+      border: 2px solid;
+      border-color: #fff #000 #000 #fff;
+      box-shadow: inset -1px -1px var(--dark-gray);
+      font-weight: bold;
+    }
+    table { border-collapse: collapse; width: 100%; }
+    td { border: 1px solid var(--dark-gray); padding: 6px 10px; vertical-align: top; }
+    td:first-child { font-family: "Courier New", monospace; white-space: nowrap; background: #eef2fa; }
+    .keywords span { display: inline-block; margin-right: 6px; padding: 1px 8px; background: var(--nasa-blue); color: #fff; font-size: 13px; }
+    @media (max-width: 700px) {
+      .page { padding: 18px; }
+      .pair, .phone { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <!-- One big window, styled like an early Windows program -->
   <div class="window">
-    <div class="title-bar">
-      <span id="title">Gravity Well</span>
-      <span class="title-buttons"><button>_</button><button>□</button><button>×</button></span>
-    </div>
+    <div class="title-bar">Gravity Well - Project Documentation</div>
+    <div class="page">
 
-    <!-- Tabs to switch objects (filled in by script.js) -->
-    <nav id="tabs"></nav>
+      <h1>Gravity Well</h1>
+      <p class="subtitle">An interactive 3D field guide to the universe's most extreme objects</p>
 
-    <div class="tab-page">
-      <!-- The 3D view, in a sunken frame -->
-      <section id="viewer" class="sunken">
-        <div id="labels"></div>
-      </section>
+      <div class="buttons">
+        <a href="https://brookatadesse.github.io/Celestial-Bodies/">▶ Open the live site</a>
+        <a href="https://github.com/BrookATadesse/Celestial-Bodies">View the code on GitHub</a>
+      </div>
 
-      <!-- The info panel -->
-      <aside id="panel">
-        <fieldset>
-          <legend>Object</legend>
-          <h2 id="name"></h2>
-          <p id="tagline"></p>
-          <p id="intro"></p>
-          <p id="object-link"></p>
-        </fieldset>
+      <figure>
+        <img src="images/final-blackhole.jpg" alt="The final version of Gravity Well showing the black hole">
+        <figcaption>The finished project: the black hole, with its parts labeled.</figcaption>
+      </figure>
 
-        <fieldset>
-          <legend>Statistics</legend>
-          <table id="stats"></table>
-        </fieldset>
+      <!-- 1 -->
+      <h2>1. The Idea</h2>
+      <p>Most people only know black holes, pulsars, and other strange objects in space from a single photo or a movie scene. I wanted to build something educational that anyone can explore for themselves: spin it around, zoom in, and click on each part to learn what it does.</p>
+      <p>Gravity Well shows five objects: a <b>black hole</b>, a <b>quasar</b>, a <b>neutron star</b>, a <b>pulsar</b>, and a <b>white dwarf</b>. It is meant for students, teachers, or anyone who is curious about space.</p>
+      <p class="keywords">Keywords: <span>3D</span> <span>Animation</span> <span>Simulation</span></p>
 
-        <fieldset>
-          <legend>Parts</legend>
-          <div id="parts" class="sunken"></div>
-          <div id="detail"></div>
-        </fieldset>
+      <!-- 2 -->
+      <h2>2. Planning the Layout</h2>
+      <p>Before building, I planned a simple layout: the 3D view on the left, an info panel on the right, and tabs across the top to switch between objects. Clicking a part would highlight it and show a short explanation with a link to Wikipedia.</p>
+      <div class="pair">
+        <figure><img src="images/mockup-1.jpg" alt="Wireframe of the main screen"><figcaption>Main screen layout.</figcaption></figure>
+        <figure><img src="images/mockup-2.jpg" alt="Wireframe of selecting a part"><figcaption>What happens when you click a part.</figcaption></figure>
+      </div>
 
-        <fieldset>
-          <legend>View</legend>
-          <label><input type="checkbox" id="rotate" checked> Auto-rotate</label>
-          <label><input type="checkbox" id="toggle-labels" checked> Show labels</label>
-        </fieldset>
-      </aside>
-    </div>
+      <!-- 3 -->
+      <h2>3. The Final Version</h2>
+      <p>I gave the interface a <b>retro NASA computer</b> style: classic gray windows, tabs, checkboxes, and yellow tooltip labels, in NASA's blue, red, and white. Space is pitch black, and the stars use their real colors, from blue-white to orange.</p>
+      <div class="pair">
+        <figure><img src="images/final-quasar.jpg" alt="Final quasar"><figcaption>Quasar: the jets are selected and highlighted.</figcaption></figure>
+        <figure><img src="images/final-pulsar.jpg" alt="Final pulsar"><figcaption>Pulsar: the radio beams sweep around like a lighthouse.</figcaption></figure>
+        <figure><img src="images/final-neutron.jpg" alt="Final neutron star"><figcaption>Neutron star: gold, with pink magnetic field loops (illustrative colors).</figcaption></figure>
+        <figure><img src="images/final-whitedwarf.jpg" alt="Final white dwarf"><figcaption>White dwarf: surrounded by its planetary nebula.</figcaption></figure>
+      </div>
+      <div class="phone">
+        <figure><img src="images/final-phone.jpg" alt="Gravity Well on a phone"></figure>
+        <p>It also works on phones: the info panel moves below the 3D view so everything fits on a small screen.</p>
+      </div>
 
-    <!-- Status bar along the bottom -->
-    <div class="status-bar">
-      <span id="status">Ready</span>
-      <span>Drag to orbit</span>
-      <span>Scroll to zoom</span>
+      <!-- 4 -->
+      <h2>4. How It Works</h2>
+      <p>The project is four files:</p>
+      <table>
+        <tr><td>index.html</td><td>The page layout: the window, tabs, 3D view, and info panel.</td></tr>
+        <tr><td>css/style.css</td><td>The retro look and NASA colors.</td></tr>
+        <tr><td>js/data.js</td><td>All the text: names, descriptions, statistics, and Wikipedia links.</td></tr>
+        <tr><td>js/script.js</td><td>Builds each object from 3D shapes with Three.js, animates them, and connects them to the page.</td></tr>
+      </table>
+
+      <!-- 5 -->
+      <h2>5. What I Learned</h2>
+      <ul>
+        <li><b>Pulsars:</b> I learned that a pulsar's magnetic poles are tilted away from its spin axis, so its beams sweep across space like a lighthouse. We only see it pulse if a beam crosses Earth.</li>
+        <li><b>JavaScript for webpages:</b> I learned how to use JavaScript to make a page interactive, like switching tabs, responding to clicks, and updating text on the page.</li>
+        <li><b>3D libraries:</b> I learned how to add a 3D library to a website and use it to build scenes, cameras, and animated objects.</li>
+      </ul>
+
+      <div class="buttons">
+        <a href="https://brookatadesse.github.io/Celestial-Bodies/">▶ Try Gravity Well</a>
+      </div>
     </div>
   </div>
-
-  <script type="module" src="js/script.js"></script>
 </body>
 </html>
